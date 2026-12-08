@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applications</title>
+    <head>
+    <title>Applications</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+</head>
+
+<body>
+
+    <h1>My Placement Applications</h1>
+  <form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search company..."
+    >
+
+    <select name="status">
+
+        <option value="">All Statuses</option>
+
+        <option value="Applied">Applied</option>
+
+        <option value="Interview">Interview</option>
+
+        <option value="Selected">Selected</option>
+
+        <option value="Rejected">Rejected</option>
+
+    </select>
+
+    <button type="submit">Search</button>
+
+</form>
+
+<br>
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for application in applications %}
+
+        <tr>
+            <td>{{ application[0] }}</td>
+            <td>{{ application[1] }}</td>
+            <td>{{ application[2] }}</td>
+            <td>{{ application[3] }}</td>
+
+            <td>
+    <a href="/update/{{ application[0] }}">Update</a>
+    |
+    <a
+    href="/delete/{{ application[0] }}"
+    onclick="return confirm('Are you sure you want to delete this application?');"
+>
+    Delete
+</a>
+</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Placement Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <h1>Student Placement Dashboard</h1>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2>Total Applications</h2>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Applied</h2>
+            <p>{{ applied }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Interview</h2>
+            <p>{{ interview }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Selected</h2>
+            <p>{{ selected }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Rejected</h2>
+            <p>{{ rejected }}</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
